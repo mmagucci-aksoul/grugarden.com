@@ -1,0 +1,21 @@
+const NUM="244927139562";
+const wa=t=>"https://wa.me/"+NUM+"?text="+encodeURIComponent(t);
+const fb=document.createElement("div");fb.id="fb";fb.hidden=true;fb.innerHTML='<p>Se o WhatsApp não abrir, copie a mensagem e envie-a para <b>+244 927 139 562</b>.</p><textarea readonly></textarea><button class="btn" type="button">Copiar mensagem</button><button class="mb" type="button">Fechar</button>';document.body.appendChild(fb);
+const fbt=fb.querySelector("textarea"),showFb=t=>{fbt.value=t;fb.hidden=false};
+fb.querySelector(".btn").onclick=()=>{fbt.select();try{navigator.clipboard.writeText(fbt.value)}catch(e){document.execCommand("copy")}};
+fb.querySelector(".mb").onclick=()=>{fb.hidden=true};
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener";a.addEventListener("click",()=>{setTimeout(()=>{if(!document.hidden)showFb(a.dataset.wa)},1800)})});
+const m=document.getElementById("menu"),mo=document.getElementById("mo");
+const tg=o=>{m.classList.toggle("o",o);mo.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""};
+mo.onclick=()=>{tg(true);document.getElementById("mx").focus()};
+document.getElementById("mx").onclick=()=>{tg(false);mo.focus()};
+m.querySelectorAll("a").forEach(a=>a.onclick=()=>tg(false));
+addEventListener("keydown",e=>{if(e.key==="Escape")tg(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+document.querySelectorAll("main .rv").forEach(e=>{if(!e.closest(".hero"))io.observe(e)});
+const ps=[...document.querySelectorAll("img[data-p]")];let tk=false;
+const par=()=>{const h=innerHeight;ps.forEach(i=>{const r=i.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;i.style.transform="translateY("+((r.top+r.height/2-h/2)*-.05).toFixed(1)+"px)"});tk=false};
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});par()}
+const pf=document.getElementById("pf");if(pf)pf.onsubmit=e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
+const L=[["Tipo",v("tp")],["Ocasião",v("oc")],["Flores",v("fl")],["Cores",v("cr")],["Tamanho",v("tm")],["Mensagem no cartão",v("ms")],["Orçamento indicativo",v("or")]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]);
+const M="Olá, Gru Garden! Gostaria de uma composição personalizada.\n\n"+L.join("\n");window.open(wa(M),"_blank","noopener");setTimeout(()=>{if(!document.hidden)showFb(M)},1800)};
